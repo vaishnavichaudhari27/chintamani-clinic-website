@@ -1,0 +1,441 @@
+/* Frosted Glass Surface helper */
+.glass-card {
+  background: rgba(255, 255, 255, 0.84) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Pillars Grid (Welcome Section) */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  align-items: stretch;
+}
+
+.pillar-card {
+  height: 100%;
+  background-color: var(--white);
+  border: 1px solid rgba(222, 192, 72, 0.42);
+  border-top: 3.5px solid var(--gold-mid);
+  border-radius: 14px;
+  padding: clamp(1.15rem, 2vw, 1.45rem);
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(48, 60, 25, 0.07);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.34s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--gold-mid);
+}
+
+.pillar-card__icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background-color: var(--cream);
+  color: var(--olive-deep);
+  border: 1.5px solid var(--gold-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.32s ease, color 0.32s ease, transform 0.32s ease;
+}
+
+.pillar-card:hover .pillar-card__icon {
+  background-color: var(--olive-deep);
+  color: var(--gold-bright);
+  transform: scale(1.08);
+}
+
+.pillar-card__title {
+  font-size: 1.18rem;
+  margin-bottom: 0.55rem;
+}
+
+.pillar-card__text {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* Doctor Profile Preview Card (with Dr. Sumeet Irkal's actual photo) */
+.doctor-preview-card {
+  background-color: var(--white);
+  border: 1.5px solid rgba(222, 192, 72, 0.55);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.doctor-preview-card:hover {
+  border-color: var(--gold-mid);
+  box-shadow: 0 18px 42px rgba(37, 48, 17, 0.18);
+}
+
+.doctor-preview-card__media {
+  position: relative;
+  background-color: var(--olive-dark);
+  border-right: 3px solid var(--gold-mid);
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.doctor-preview-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Carefully cropped on Dr. Sumeet Irkal's face, upper body, and nameplate */
+  object-position: 54% 16%;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doctor-preview-card:hover .doctor-preview-card__img {
+  transform: scale(1.03);
+}
+
+.doctor-preview-card__body {
+  padding: clamp(1.75rem, 3.8vw, 3rem);
+}
+
+.doctor-preview-card__name {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  color: var(--olive-text);
+  margin-bottom: 0.35rem;
+}
+
+.doctor-preview-card__roles {
+  font-size: 0.96rem;
+  color: var(--olive-primary);
+  font-weight: 600;
+}
+
+.doctor-preview-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.1rem;
+}
+
+.doctor-preview-card__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  background-color: var(--olive-deep);
+  color: var(--gold-bright);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.doctor-preview-card__badge--light {
+  background-color: var(--cream);
+  color: var(--olive-text);
+  border: 1px solid var(--gold-mid);
+}
+
+.doctor-preview-card__text {
+  color: var(--text-muted);
+  font-size: 0.97rem;
+  line-height: 1.72;
+  margin-bottom: 1.5rem;
+  max-width: 640px;
+}
+
+/* Services Grid */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.services-preview-action {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+/* Health Resources & FAQ Hub Cards */
+.home-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.35rem, 2.8vw, 2.25rem);
+  align-items: stretch;
+}
+
+.home-hub-card {
+  height: 100%;
+  background-color: var(--olive-deep);
+  border: 1.5px solid var(--gold-mid);
+  border-top: 3.5px solid var(--gold-bright);
+  border-radius: 14px;
+  padding: clamp(1.15rem, 2vw, 1.45rem);
+  box-shadow: 0 14px 32px rgba(28, 37, 13, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s ease, border-color 0.34s ease;
+}
+
+.home-hub-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(28, 37, 13, 0.3);
+  border-color: var(--gold-bright);
+}
+
+.home-hub-card__icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background-color: rgba(242, 211, 84, 0.14);
+  color: var(--gold-bright);
+  border: 1.5px solid var(--gold-mid);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.home-hub-card .section-eyebrow {
+  color: var(--gold-soft);
+}
+
+.home-hub-card__title {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  color: var(--gold-bright);
+  margin-bottom: 0.55rem;
+}
+
+.home-hub-card__text {
+  font-size: 0.94rem;
+  color: var(--text-on-dark);
+  line-height: 1.68;
+  margin-bottom: 1.35rem;
+}
+
+.home-hub-card .btn-outline-gold {
+  margin-top: auto;
+}
+
+/* Clinic Info Strip — Deep Olive Green Card */
+.home-info-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  background-color: var(--olive-deep);
+  border: 1.5px solid var(--gold-mid);
+  border-top: 3.5px solid var(--gold-bright);
+  border-radius: 16px;
+  padding: clamp(1.25rem, 2.2vw, 1.65rem);
+  box-shadow: 0 16px 38px rgba(28, 37, 13, 0.24);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.home-info-strip .info-preview-item__icon {
+  background-color: rgba(242, 211, 84, 0.14);
+  color: var(--gold-bright);
+  border-color: var(--gold-mid);
+}
+
+.home-info-strip .info-preview-item__title {
+  color: var(--gold-bright);
+}
+
+.home-info-strip .info-preview-item__text,
+.home-info-strip .info-preview-timings li {
+  color: var(--text-on-dark);
+  border-bottom-color: rgba(242, 211, 84, 0.28);
+}
+
+.home-info-strip .info-preview-phone {
+  color: var(--gold-bright);
+}
+
+.home-info-strip .timing-closed {
+  color: #f6c1b3;
+}
+
+/* Equal-height Contact Form (Left) & Map (Right) */
+.home-contact-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  align-items: stretch;
+}
+
+.home-contact-split > *,
+.home-contact-split .contact-form-card {
+  height: 100%;
+}
+
+.home-map-card {
+  height: 100%;
+  min-height: 290px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--gold-mid);
+  box-shadow: 0 16px 40px rgba(32, 42, 14, 0.12);
+  background-color: var(--cream-dark);
+}
+
+.home-map-card iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+  border: 0;
+  display: block;
+}
+
+.info-preview-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.info-preview-item__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--olive-deep);
+  color: var(--gold-bright);
+  border: 1.5px solid var(--gold-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.28s ease, background-color 0.28s ease, color 0.28s ease;
+}
+
+.info-preview-item:hover .info-preview-item__icon {
+  transform: scale(1.08);
+  background-color: var(--gold-bright);
+  color: var(--olive-dark);
+}
+
+.info-preview-item__title {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--olive-text);
+  margin-bottom: 0.3rem;
+}
+
+.info-preview-item__text {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.info-preview-phone {
+  font-weight: 700;
+  color: var(--olive-primary);
+  font-size: 1.04rem;
+}
+
+.info-preview-phone:hover {
+  color: var(--gold-deep);
+  text-decoration: underline;
+}
+
+.info-preview-timings {
+  flex: 1;
+}
+
+.info-preview-timings ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.info-preview-timings li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  border-bottom: 1px dashed rgba(222, 192, 72, 0.38);
+  padding-bottom: 0.32rem;
+}
+
+.info-preview-timings li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.timing-closed {
+  font-weight: 600;
+  color: #8b3a2b;
+}
+
+.info-preview-map {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--gold-mid);
+  box-shadow: var(--shadow-soft);
+  min-height: 330px;
+  background-color: var(--cream-dark);
+}
+
+.info-preview-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  border: 0;
+  display: block;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-preview-card {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-preview-card__media {
+    border-right: none;
+    border-bottom: 3px solid var(--gold-mid);
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .home-hub-grid,
+  .home-info-strip,
+  .home-contact-split {
+    grid-template-columns: 1fr;
+  }
+
+  .home-map-card,
+  .home-map-card iframe {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 580px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .info-preview-timings li {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+}

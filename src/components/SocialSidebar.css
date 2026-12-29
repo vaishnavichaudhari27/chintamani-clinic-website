@@ -1,0 +1,111 @@
+.social-sidebar {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 950;
+}
+
+.social-sidebar__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.55rem 0.45rem 0.55rem 0.4rem;
+  background-color: var(--olive-deep);
+  border: 1.5px solid var(--gold-mid);
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+  box-shadow: 0 8px 24px rgba(37, 48, 17, 0.25);
+}
+
+.social-sidebar__btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--gold-soft);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.social-sidebar__btn:hover {
+  transform: translateX(3px) scale(1.06);
+  border-color: var(--gold-bright);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.social-sidebar__btn--facebook {
+  background-color: #1877f2;
+}
+
+.social-sidebar__btn--instagram {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.social-sidebar__btn--whatsapp {
+  background-color: #25d366;
+}
+
+/* Tooltip */
+.social-sidebar__tooltip {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  background-color: var(--olive-deep);
+  color: var(--gold-bright);
+  border: 1px solid var(--gold-mid);
+  padding: 0.3rem 0.68rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.social-sidebar__btn:hover .social-sidebar__tooltip,
+.social-sidebar__btn:focus-visible .social-sidebar__tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Mobile & narrow tablet: clean bottom floating dock so it never covers content or nav */
+@media (max-width: 820px) {
+  .social-sidebar {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+
+  .social-sidebar__rail {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.35rem;
+    padding: 0.55rem 1rem;
+    border: none;
+    border-top: 2px solid var(--gold-mid);
+    border-radius: 0;
+    background-color: rgba(42, 55, 19, 0.97);
+    backdrop-filter: blur(8px);
+  }
+
+  .social-sidebar__btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .social-sidebar__btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .social-sidebar__tooltip {
+    display: none;
+  }
+}

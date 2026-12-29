@@ -1,0 +1,231 @@
+.doctor-profile-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.doctor-profile__media {
+  max-width: 500px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.doctor-profile__frame {
+  padding: 12px;
+  background-color: var(--olive-deep);
+  border: 2.5px solid var(--gold-mid);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.doctor-profile__frame:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-bright);
+  box-shadow: 0 18px 42px rgba(37, 48, 17, 0.22);
+}
+
+.doctor-profile__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  /* Carefully cropped on Dr. Sumeet Irkal's face, upper body, and desk nameplate */
+  object-position: 54% 16%;
+  border-radius: 10px;
+  display: block;
+}
+
+.doctor-profile__caption {
+  margin-top: 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.doctor-profile__caption strong {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--olive-text);
+}
+
+.doctor-profile__caption span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.doctor-profile__content {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(222, 192, 72, 0.46);
+  border-radius: 20px;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  box-shadow: 0 18px 44px rgba(37, 48, 17, 0.1);
+}
+
+.doctor-profile__name {
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  color: var(--olive-text);
+  margin-bottom: 0.35rem;
+}
+
+.doctor-profile__titles {
+  font-size: 1rem;
+  color: var(--olive-primary);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.doctor-profile__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-bottom: 1.4rem;
+}
+
+.doctor-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--white);
+  border: 1.5px solid var(--gold-mid);
+  border-radius: 999px;
+  padding: 0.42rem 1rem;
+  font-size: 0.9rem;
+  color: var(--olive-text);
+  box-shadow: var(--shadow-soft);
+}
+
+.doctor-highlight svg {
+  color: var(--gold-deep);
+  flex-shrink: 0;
+}
+
+.doctor-profile__text {
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--text-main);
+  margin-bottom: 1.1rem;
+}
+
+.doctor-profile__text:last-child {
+  margin-bottom: 0;
+}
+
+/* Values Grid */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2.2vw, 1.65rem);
+}
+
+.value-card {
+  height: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(222, 192, 72, 0.45);
+  border-top: 3px solid var(--olive-primary);
+  border-radius: 14px;
+  padding: clamp(1.15rem, 2vw, 1.45rem);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.34s ease,
+    background 0.34s ease;
+}
+
+.value-card--glass {
+  background: var(--olive-deep);
+  border: 1.5px solid var(--gold-mid);
+  border-top: 3px solid var(--gold-bright);
+  box-shadow: 0 14px 34px rgba(15, 21, 6, 0.24);
+}
+
+.value-card--glass .value-card__title {
+  color: var(--gold-bright);
+}
+
+.value-card--glass .value-card__text {
+  color: var(--text-on-dark);
+}
+
+.value-card--glass .value-card__icon {
+  background: rgba(242, 211, 84, 0.14);
+  border-color: var(--gold-bright);
+}
+
+.value-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(15, 21, 6, 0.34);
+  border-color: var(--gold-bright);
+}
+
+.value-card__icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background-color: var(--olive-deep);
+  color: var(--gold-bright);
+  border: 1.5px solid var(--gold-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.32s ease, background-color 0.32s ease, color 0.32s ease;
+}
+
+.value-card:hover .value-card__icon {
+  transform: scale(1.08);
+  background-color: var(--gold-bright);
+  color: var(--olive-dark);
+}
+
+.value-card__title {
+  font-size: 1.14rem;
+  margin-bottom: 0.55rem;
+}
+
+.value-card__text {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+@media (max-width: 1080px) {
+  .values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .doctor-profile-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .doctor-profile__content {
+    text-align: center;
+  }
+
+  .doctor-profile__content .gold-divider--left {
+    margin-inline: auto;
+    background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+  }
+
+  .doctor-profile__highlights {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .doctor-profile__frame {
+    padding: 8px;
+  }
+}
