@@ -110,8 +110,32 @@ export default function ServiceCard({ service, index = 0, variant = 'light', det
   const iconMarkup = SERVICE_ICONS[service.id] || SERVICE_ICONS['homoeopathic-consultation'];
   const numberLabel = String(index + 1).padStart(2, '0');
 
+  const handleMouseMove = (e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rotateY = ((x / rect.width) - 0.5) * 6;
+    const rotateX = ((0.5 - (y / rect.height)) * 6);
+    card.style.setProperty('--mouse-x', `${x}px`);
+    card.style.setProperty('--mouse-y', `${y}px`);
+    card.style.setProperty('--tilt-x', `${rotateX.toFixed(2)}deg`);
+    card.style.setProperty('--tilt-y', `${rotateY.toFixed(2)}deg`);
+  };
+
+  const handleMouseLeave = (e) => {
+    const card = e.currentTarget;
+    card.style.setProperty('--tilt-x', '0deg');
+    card.style.setProperty('--tilt-y', '0deg');
+  };
+
   return (
-    <article className={`service-card service-card--${variant}`}>
+    <article
+      className={`service-card service-card--${variant}`}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="service-card__spotlight" aria-hidden="true" />
       <div className="service-card__top">
         <div className="service-card__icon-ring">
           <div className="service-card__icon-wrap">

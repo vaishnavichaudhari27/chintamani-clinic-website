@@ -1,0 +1,210 @@
+.lnc {
+  position: fixed;
+  top: 0;
+  left: 0;
+  margin-left: -6px;
+  margin-top: -6px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.lnc__svg {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(48, 60, 25, 0.34));
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.26s ease;
+}
+
+/* Soft luminous glow */
+.lnc__glow {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(217, 182, 91, 0.32) 0%,
+    rgba(63, 80, 28, 0.08) 58%,
+    transparent 76%
+  );
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+/* Image edge golden reflection */
+.lnc__reflection {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(217, 182, 91, 0.85);
+  box-shadow: 0 0 16px rgba(217, 182, 91, 0.32);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.25s ease, transform 0.28s ease;
+}
+
+/* Service card tiny animated companion leaf */
+.lnc__service-leaf {
+  position: absolute;
+  left: 18px;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 0 11px 0 11px;
+  background: linear-gradient(135deg, #fff5c8, #d9b65b);
+  border: 1px solid #3f501c;
+  opacity: 0;
+  transform: scale(0.5) rotate(-15deg);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+  animation: lnc-leaf-float 2.4s ease-in-out infinite;
+}
+
+@keyframes lnc-leaf-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(12deg);
+  }
+}
+
+/* Button hover sparkle */
+.lnc__sparkle {
+  position: absolute;
+  left: 16px;
+  top: -6px;
+  width: 9px;
+  height: 9px;
+  background: #fffdf5;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.22s ease, transform 0.28s ease;
+}
+
+/* =========================================
+   Interactive Hover States
+   ========================================= */
+.lnc--nav .lnc__svg {
+  transform: rotate(-14deg) scale(1.1);
+  filter: drop-shadow(0 0 10px rgba(217, 182, 91, 0.65));
+}
+
+.lnc--nav .lnc__glow {
+  transform: scale(1.35);
+}
+
+.lnc--service .lnc__service-leaf {
+  opacity: 1;
+}
+
+.lnc--service .lnc__glow {
+  transform: scale(1.45);
+}
+
+.lnc--image .lnc__reflection {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lnc--button .lnc__svg {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(255, 245, 200, 0.85));
+}
+
+.lnc--button .lnc__sparkle {
+  opacity: 1;
+  transform: scale(1.15) rotate(22deg);
+}
+
+.lnc--pressed .lnc__svg {
+  transform: scale(0.86);
+}
+
+/* =========================================
+   Living Botanical Particles & Ripples
+   ========================================= */
+.lnc__particle {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff5c8 0%, #d9b65b 70%, transparent 100%);
+  pointer-events: none;
+  z-index: 9998;
+  animation: lnc-particle-fade 0.72s ease-out forwards;
+}
+
+.lnc__particle--leaf {
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  margin-top: -4px;
+  border-radius: 0 8px 0 8px;
+  background: linear-gradient(135deg, #fff5c8, #d9b65b);
+  border: 0.7px solid #3f501c;
+}
+
+.lnc__particle--burst {
+  width: 6px;
+  height: 6px;
+  animation-duration: 0.58s;
+}
+
+@keyframes lnc-particle-fade {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) scale(0.25);
+    opacity: 0;
+  }
+}
+
+.lnc__ripple {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 182, 91, 0.45);
+  pointer-events: none;
+  z-index: 9997;
+  animation: lnc-ripple-wave 0.65s ease-out forwards;
+}
+
+.lnc__ripple--click {
+  border-width: 1.5px;
+  border-color: #d9b65b;
+  animation-duration: 0.58s;
+}
+
+@keyframes lnc-ripple-wave {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .lnc,
+  .lnc__particle,
+  .lnc__ripple {
+    display: none;
+  }
+}

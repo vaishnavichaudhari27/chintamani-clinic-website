@@ -1,0 +1,283 @@
+.sig-cursor,
+.sig-cursor__trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.sig-cursor {
+  margin-left: -4px;
+  margin-top: -4px;
+  transition: opacity 0.2s ease;
+}
+
+.sig-cursor__trail--1 {
+  margin-left: 8px;
+  margin-top: 10px;
+  filter: drop-shadow(0 0 6px rgba(242, 211, 84, 0.5));
+  transition: opacity 0.25s ease;
+}
+
+.sig-cursor__trail--2 {
+  margin-left: 16px;
+  margin-top: 18px;
+  filter: drop-shadow(0 0 5px rgba(242, 211, 84, 0.4));
+  transition: opacity 0.25s ease;
+}
+
+.sig-cursor__leaf {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(50, 65, 24, 0.35));
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+}
+
+/* Warm golden light trail aura */
+.sig-cursor__glow {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 211, 84, 0.28) 0%,
+    rgba(50, 65, 24, 0.08) 55%,
+    transparent 75%
+  );
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Thin golden halo (Navigation hover) */
+.sig-cursor__halo {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(242, 211, 84, 0.85);
+  box-shadow: 0 0 14px rgba(242, 211, 84, 0.32);
+  opacity: 0;
+  transform: scale(0.65);
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Delicate golden frame (Image hover) */
+.sig-cursor__frame {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold-bright);
+  box-shadow: 0 0 18px rgba(242, 211, 84, 0.35);
+  opacity: 0;
+  transform: scale(0.7) rotate(-6deg);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Orbiting leaves (Service Card hover) */
+.sig-cursor__orbit {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 44px;
+  height: 44px;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  animation: sig-orbit-spin 4.5s linear infinite;
+}
+
+.sig-cursor__orbit-leaf {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 0 9px 0 9px;
+  background: linear-gradient(135deg, #fff2a6, #dec048);
+  border: 1px solid #324118;
+}
+
+.sig-cursor__orbit-leaf--a {
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%) rotate(20deg);
+}
+
+.sig-cursor__orbit-leaf--b {
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%) rotate(200deg);
+}
+
+@keyframes sig-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   Interactive States
+   ========================================= */
+.sig-cursor--nav .sig-cursor__leaf {
+  transform: scale(1.12) rotate(-14deg);
+}
+
+.sig-cursor--nav .sig-cursor__halo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.sig-cursor--service .sig-cursor__leaf {
+  transform: scale(0.95) rotate(-8deg);
+}
+
+.sig-cursor--service .sig-cursor__orbit {
+  opacity: 1;
+}
+
+.sig-cursor--service .sig-cursor__glow {
+  transform: scale(1.5);
+  background: radial-gradient(
+    circle,
+    rgba(242, 211, 84, 0.38) 0%,
+    rgba(50, 65, 24, 0.1) 55%,
+    transparent 75%
+  );
+}
+
+.sig-cursor--image .sig-cursor__frame {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.sig-cursor--image .sig-cursor__glow {
+  transform: scale(1.4);
+}
+
+.sig-cursor--link .sig-cursor__leaf {
+  transform: scale(1.14) rotate(-10deg);
+}
+
+.sig-cursor--pressed .sig-cursor__leaf {
+  transform: scale(0.86) rotate(6deg);
+}
+
+/* Home Page one-time entrance rotation */
+.sig-cursor--intro .sig-cursor__leaf {
+  animation: sig-intro-spin 0.95s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@keyframes sig-intro-spin {
+  0% {
+    transform: scale(0.4) rotate(-180deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   Click Botanical Ripple + Leaf Burst
+   ========================================= */
+.sig-cursor__burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.sig-cursor__ripple {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold-bright);
+  animation: sig-ripple-out 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sig-ripple-out {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.sig-cursor__petal {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 0 8px 0 8px;
+  background: linear-gradient(135deg, #fff2a6, #dec048);
+  border: 0.8px solid #324118;
+}
+
+.sig-cursor__petal--1 {
+  animation: sig-petal-1 0.58s ease-out forwards;
+}
+.sig-cursor__petal--2 {
+  animation: sig-petal-2 0.58s ease-out forwards;
+}
+.sig-cursor__petal--3 {
+  animation: sig-petal-3 0.58s ease-out forwards;
+}
+.sig-cursor__petal--4 {
+  animation: sig-petal-4 0.58s ease-out forwards;
+}
+
+@keyframes sig-petal-1 {
+  to {
+    transform: translate(-22px, -22px) rotate(-45deg) scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes sig-petal-2 {
+  to {
+    transform: translate(22px, -22px) rotate(45deg) scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes sig-petal-3 {
+  to {
+    transform: translate(-22px, 22px) rotate(-135deg) scale(0.5);
+    opacity: 0;
+  }
+}
+@keyframes sig-petal-4 {
+  to {
+    transform: translate(22px, 22px) rotate(135deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .sig-cursor,
+  .sig-cursor__trail,
+  .sig-cursor__burst {
+    display: none;
+  }
+}

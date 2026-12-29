@@ -1,0 +1,263 @@
+.gfc,
+.gfc__trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.gfc {
+  margin-left: -3px;
+  margin-top: -3px;
+  transition: opacity 0.2s ease;
+}
+
+.gfc__svg {
+  position: relative;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(48, 60, 25, 0.35));
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.26s ease;
+}
+
+/* 4 tiny glowing golden trail particles */
+.gfc__trail {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7cc 0%, #f2d354 65%, transparent 100%);
+  box-shadow: 0 0 8px rgba(242, 211, 84, 0.65);
+  transition: opacity 0.25s ease;
+}
+
+.gfc__trail--1 {
+  width: 7px;
+  height: 7px;
+  margin-left: 10px;
+  margin-top: 12px;
+}
+
+.gfc__trail--2 {
+  width: 6px;
+  height: 6px;
+  margin-left: 14px;
+  margin-top: 16px;
+}
+
+.gfc__trail--3 {
+  width: 4.5px;
+  height: 4.5px;
+  margin-left: 18px;
+  margin-top: 20px;
+}
+
+.gfc__trail--4 {
+  width: 3.5px;
+  height: 3.5px;
+  margin-left: 22px;
+  margin-top: 24px;
+}
+
+/* Subtle warm golden ambient glow */
+.gfc__glow {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 211, 84, 0.26) 0%,
+    rgba(63, 80, 28, 0.08) 58%,
+    transparent 76%
+  );
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Circular golden orbit (Service Cards hover) */
+.gfc__orbit {
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(242, 211, 84, 0.85);
+  box-shadow: 0 0 14px rgba(242, 211, 84, 0.28);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+  animation: gfc-orbit-spin 6s linear infinite;
+}
+
+@keyframes gfc-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Soft golden light reflection (Images hover) */
+.gfc__reflection {
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 247, 204, 0.35) 0%,
+    rgba(242, 211, 84, 0.14) 52%,
+    transparent 75%
+  );
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+/* Tiny sparkle (Buttons hover) */
+.gfc__sparkle {
+  position: absolute;
+  left: 16px;
+  top: -6px;
+  width: 8px;
+  height: 8px;
+  background: #fffdf5;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  opacity: 0;
+  transform: scale(0.4) rotate(0deg);
+  transition: opacity 0.22s ease, transform 0.3s ease;
+}
+
+/* =========================================
+   Interactive States
+   ========================================= */
+.gfc--nav .gfc__svg {
+  transform: rotate(-12deg) scale(1.08);
+  filter: drop-shadow(0 0 10px rgba(242, 211, 84, 0.6));
+}
+
+.gfc--nav .gfc__glow {
+  transform: scale(1.35);
+}
+
+.gfc--service .gfc__orbit {
+  opacity: 1;
+}
+
+.gfc--service .gfc__svg {
+  transform: scale(0.95);
+}
+
+.gfc--image .gfc__reflection {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.gfc--button .gfc__svg {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(255, 242, 166, 0.85));
+}
+
+.gfc--button .gfc__sparkle {
+  opacity: 1;
+  transform: scale(1.15) rotate(25deg);
+}
+
+.gfc--pressed .gfc__svg {
+  transform: scale(0.86);
+}
+
+/* =========================================
+   Click Ripple + Floating Gold Particles
+   ========================================= */
+.gfc__burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.gfc__ripple {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid #f2d354;
+  animation: gfc-ripple-out 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gfc-ripple-out {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.gfc__spark {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #f2d354;
+  box-shadow: 0 0 6px rgba(242, 211, 84, 0.8);
+}
+
+.gfc__spark--1 {
+  animation: gfc-spark-1 0.56s ease-out forwards;
+}
+.gfc__spark--2 {
+  animation: gfc-spark-2 0.56s ease-out forwards;
+}
+.gfc__spark--3 {
+  animation: gfc-spark-3 0.56s ease-out forwards;
+}
+.gfc__spark--4 {
+  animation: gfc-spark-4 0.56s ease-out forwards;
+}
+
+@keyframes gfc-spark-1 {
+  to {
+    transform: translate(-18px, -18px) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes gfc-spark-2 {
+  to {
+    transform: translate(18px, -18px) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes gfc-spark-3 {
+  to {
+    transform: translate(-18px, 18px) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes gfc-spark-4 {
+  to {
+    transform: translate(18px, 18px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .gfc,
+  .gfc__trail,
+  .gfc__burst {
+    display: none;
+  }
+}

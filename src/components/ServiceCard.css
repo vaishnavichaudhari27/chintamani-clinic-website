@@ -2,7 +2,8 @@
   position: relative;
   border-radius: 14px;
   padding: clamp(1.15rem, 2vw, 1.45rem);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.35s ease,
     background-color 0.35s ease;
@@ -10,6 +11,35 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  will-change: transform;
+}
+
+.service-card:hover {
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-6px);
+}
+
+/* Soft golden spotlight following cursor */
+.service-card__spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(242, 211, 84, 0.18),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.service-card:hover .service-card__spotlight {
+  opacity: 1;
+}
+
+.service-card > *:not(.service-card__spotlight) {
+  position: relative;
+  z-index: 1;
 }
 
 /* Expanding golden accent line along top edge */
@@ -46,7 +76,7 @@
 }
 
 .service-card:hover .service-card__icon-ring {
-  transform: scale(1.06) translateY(-2px);
+  transform: scale(1.08) rotate(-4deg) translateY(-2px);
 }
 
 .service-card__icon-wrap {
