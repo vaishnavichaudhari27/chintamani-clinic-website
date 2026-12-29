@@ -4,6 +4,7 @@ import Footer from './components/Footer';
 import SocialSidebar from './components/SocialSidebar';
 import ScrollToTop from './components/ScrollToTop';
 import LivingNatureCursor from './components/LivingNatureCursor';
+import LivingBotanicalAtmosphere from './components/LivingBotanicalAtmosphere';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
@@ -32,6 +33,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <LivingNatureCursor />
+      <LivingBotanicalAtmosphere />
       <ScrollToTop />
       <div className="app-shell">
         <Header />
