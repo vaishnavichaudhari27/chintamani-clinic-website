@@ -96,7 +96,7 @@ export default function Footer() {
       <div className="site-footer__bottom">
         <div className="container site-footer__bottom-inner">
           <p>
-            &copy; {currentYear} {CLINIC_INFO.name}, Magarpatta, Pune. All rights reserved.
+            &copy; {currentYear} {CLINIC_INFO.name}, Pune. All rights reserved.
           </p>
           <p className="site-footer__compliance-note">
             Informational website for general healthcare awareness.
