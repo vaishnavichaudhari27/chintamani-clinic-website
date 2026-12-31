@@ -82,7 +82,7 @@ export default function Footer() {
             </a>
             <a
               href={CLINIC_INFO.social.facebook}
-              target="_blank"
+              target="_blank" 
               rel="noopener noreferrer"
               className="site-footer__social-link"
               aria-label="Visit Chintamani Clinic on Facebook"

@@ -1,3 +1,29 @@
+.services-page__petals-section {
+  padding-block: clamp(1.25rem, 2.2vw, 1.85rem);
+}
+
+.services-page__petals-section .section-header {
+  margin-bottom: clamp(0.65rem, 1.2vw, 1rem);
+  max-width: 780px;
+}
+
+.services-page__petals-section .section-eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.services-page__petals-section .gold-divider {
+  margin: 0.55rem auto 0.65rem;
+}
+
+.services-page__petals-section .section-title {
+  font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+}
+
+.services-page__petals-section .section-subtitle {
+  font-size: clamp(0.88rem, 1.2vw, 0.98rem);
+  line-height: 1.5;
+}
+
 .services-page__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -1,0 +1,650 @@
+/* =====================================================================
+   The Eight Petals of Wellness — Chintamani Clinic Services Page
+   Uses the exact custom golden diamond-lotus petal artwork arranged
+   symmetrically around the original Chintamani Clinic logo medallion.
+   ===================================================================== */
+
+.epw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+  margin-top: 0;
+}
+
+/* =====================================================
+   Flower Column & Stage
+   ===================================================== */
+.epw__flower-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.epw__flower-stage {
+  position: relative;
+  /* Fits comfortably inside ONE desktop viewport alongside heading & details panel */
+  width: min(100%, 580px, 70vh);
+  aspect-ratio: 1 / 1;
+  perspective: 1100px;
+  user-select: none;
+}
+
+/* Warm golden halo behind the whole flower */
+.epw__halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 211, 84, 0.48) 0%,
+    rgba(242, 211, 84, 0.2) 42%,
+    rgba(248, 243, 223, 0) 74%
+  );
+  opacity: 0;
+  transform: scale(0.76);
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.epw--bloomed .epw__halo {
+  opacity: 1;
+  transform: scale(1);
+  animation: epw-halo-breathe 5.5s ease-in-out infinite;
+}
+
+@keyframes epw-halo-breathe {
+  0%,
+  100% {
+    transform: scale(0.97);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   Each Custom Diamond-Lotus Petal Slot (8 Evenly Spaced)
+   ===================================================== */
+.epw__petal-slot {
+  --petal-rx: 0deg;
+  --petal-ry: 0deg;
+
+  position: absolute;
+  /* Larger diamond-lotus petal size so all 8 sit snugly together with no gap */
+  width: 40.5%;
+  aspect-ratio: 1312 / 1199;
+  transform: translate(-50%, -50%) scale(0.45);
+  opacity: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--petal-delay),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--petal-delay);
+  will-change: transform, opacity;
+}
+
+.epw--bloomed .epw__petal-slot {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.epw__petal-slot--active {
+  z-index: 6;
+  transform: translate(-50%, -50%) scale(1.06);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.epw__petal-slot--hovered {
+  z-index: 20;
+  transform: translate(-50%, -50%)
+    perspective(650px)
+    rotateX(var(--petal-rx))
+    rotateY(var(--petal-ry))
+    scale(1.26);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.epw__petal-slot--hovered:active {
+  transform: translate(-50%, -50%)
+    perspective(650px)
+    rotateX(var(--petal-rx))
+    rotateY(var(--petal-ry))
+    scale(1.16);
+}
+
+/* Gently step back non-hovered petals so the hovered service dramatically pops forward */
+.epw--has-hover .epw__petal-slot:not(.epw__petal-slot--hovered) {
+  transform: translate(-50%, -50%) scale(0.94);
+  opacity: 0.88;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+/* Custom uploaded petal image pointing radially outward */
+.epw__petal-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: rotate(var(--img-rot));
+  filter: drop-shadow(0 5px 10px rgba(37, 48, 17, 0.22));
+  transition: filter 0.32s ease;
+  pointer-events: none;
+}
+
+.epw__petal-slot--active .epw__petal-img {
+  filter: drop-shadow(0 0 12px rgba(242, 211, 84, 0.85))
+    drop-shadow(0 6px 12px rgba(37, 48, 17, 0.24));
+}
+
+.epw__petal-slot--hovered .epw__petal-img {
+  filter: drop-shadow(0 0 18px rgba(242, 211, 84, 0.96))
+    drop-shadow(0 10px 20px rgba(37, 48, 17, 0.3));
+  animation: epw-petal-glow-pulse 1.9s ease-in-out infinite;
+}
+
+@keyframes epw-petal-glow-pulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 15px rgba(242, 211, 84, 0.86))
+      drop-shadow(0 10px 18px rgba(37, 48, 17, 0.28));
+  }
+  50% {
+    filter: drop-shadow(0 0 24px rgba(242, 211, 84, 1))
+      drop-shadow(0 12px 24px rgba(37, 48, 17, 0.34));
+  }
+}
+
+/* Interactive upright button holding icon + bold 2-line wrapped service name inside the petal */
+.epw__petal-btn {
+  position: relative;
+  z-index: 2;
+  width: 60%;
+  max-width: 122px;
+  min-width: 56px;
+  padding: 0.2rem 0.12rem;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  text-align: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.epw__petal-btn:focus-visible {
+  outline: 2px solid #3f501c;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(242, 211, 84, 0.55);
+}
+
+.epw__petal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #3f501c;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.28s ease;
+}
+
+.epw__petal-icon svg {
+  width: clamp(20px, 2.5vw, 30px);
+  height: clamp(20px, 2.5vw, 30px);
+}
+
+.epw__petal-slot--active .epw__petal-icon,
+.epw__petal-slot--hovered .epw__petal-icon {
+  color: #202b0b;
+  transform: scale(1.14);
+}
+
+.epw__petal-slot--hovered .epw__petal-icon {
+  animation: epw-icon-alive 1.4s ease-in-out infinite;
+}
+
+@keyframes epw-icon-alive {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.14);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.2);
+  }
+}
+
+.epw__petal-label {
+  display: block;
+  width: 100%;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: clamp(0.6rem, 0.94vw, 0.78rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: #24300d;
+  text-shadow: 0 1px 1px rgba(255, 253, 245, 0.95);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: none;
+  transition: color 0.25s ease;
+}
+
+.epw__petal-slot--active .epw__petal-label,
+.epw__petal-slot--hovered .epw__petal-label {
+  color: #182107;
+}
+
+/* Click Golden Ripple Animation */
+.epw__ripple {
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) scale(0.35);
+  border-radius: 50%;
+  border: 2.5px solid #f2d354;
+  background: radial-gradient(
+    circle,
+    rgba(242, 211, 84, 0.36) 0%,
+    rgba(242, 211, 84, 0) 72%
+  );
+  pointer-events: none;
+  z-index: 6;
+  animation: epw-ripple-out 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes epw-ripple-out {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.45);
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   Luminous Center Original Chintamani Clinic Logo Medallion
+   ===================================================== */
+.epw__center-medallion {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.84);
+  width: 28%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: #3c4a19;
+  border: 4px solid #f2d354;
+  box-shadow:
+    0 0 32px rgba(242, 211, 84, 0.78),
+    0 0 0 4px rgba(255, 250, 224, 0.78),
+    0 12px 28px rgba(37, 48, 17, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 3.5%;
+  z-index: 15;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.epw--bloomed .epw__center-medallion {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.epw__center-ring {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1.25px solid rgba(242, 211, 84, 0.52);
+  pointer-events: none;
+}
+
+.epw__center-logo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+.epw__hint {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* =====================================================
+   Right: Glassmorphism Service Details Panel
+   ===================================================== */
+.epw__panel-column {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+}
+
+.epw__details-panel {
+  position: relative;
+  width: 100%;
+  min-height: 360px;
+  padding: clamp(1.25rem, 2.4vw, 1.85rem);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 253, 245, 0.9) 0%,
+    rgba(248, 243, 223, 0.8) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(222, 192, 72, 0.6);
+  border-top: 4px solid #f2d354;
+  box-shadow:
+    0 20px 46px rgba(48, 60, 25, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: epw-panel-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes epw-panel-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.epw__panel-glow {
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(242, 211, 84, 0.34) 0%,
+    rgba(242, 211, 84, 0) 72%
+  );
+  pointer-events: none;
+}
+
+.epw__panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  position: relative;
+  z-index: 1;
+}
+
+.epw__panel-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background-color: #3f501c;
+  color: #f2d354;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.epw__panel-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.epw__nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(63, 80, 28, 0.32);
+  background-color: rgba(255, 253, 245, 0.85);
+  color: #3f501c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease;
+}
+
+.epw__nav-btn:hover {
+  background-color: #3f501c;
+  color: #f2d354;
+  border-color: #3f501c;
+  transform: translateY(-1px);
+}
+
+.epw__panel-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  color: #303c19;
+  line-height: 1.2;
+}
+
+.epw__panel-divider {
+  width: 68px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f2d354, #dec048, transparent);
+  margin: 0.75rem 0 0.85rem;
+}
+
+.epw__panel-summary {
+  position: relative;
+  z-index: 1;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.15rem;
+}
+
+.epw__panel-section-label {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8c7116;
+  margin-bottom: 0.65rem;
+}
+
+.epw__details-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+}
+
+.epw__details-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.54rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(255, 253, 245, 0.74);
+  border: 1px solid rgba(222, 192, 72, 0.34);
+  color: #2f3e14;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.44;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.epw__details-item:hover {
+  border-color: #dec048;
+  transform: translateX(3px);
+}
+
+.epw__details-icon {
+  color: #3f501c;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.epw__panel-dots {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+}
+
+.epw__panel-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background-color: rgba(63, 80, 28, 0.22);
+  border: none;
+  padding: 0;
+  transition: width 0.28s ease, background-color 0.28s ease;
+}
+
+.epw__panel-dot:hover {
+  background-color: rgba(63, 80, 28, 0.5);
+}
+
+.epw__panel-dot--active {
+  width: 26px;
+  background-color: #3f501c;
+}
+
+/* =====================================================
+   Responsive Layouts (320px to 1920px)
+   ===================================================== */
+@media (max-width: 1120px) {
+  .epw {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 1.75rem;
+  }
+
+  .epw__petal-label {
+    font-size: clamp(0.5rem, 0.92vw, 0.66rem);
+  }
+}
+
+@media (max-width: 980px) {
+  .epw {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .epw__flower-stage {
+    width: min(100%, 500px);
+  }
+
+  .epw__petal-label {
+    font-size: clamp(0.56rem, 1.5vw, 0.72rem);
+  }
+
+  .epw__details-panel {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .epw__flower-stage {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .epw__petal-btn {
+    width: 62%;
+    min-width: 48px;
+    padding: 0.08rem;
+    gap: 0.08rem;
+  }
+
+  .epw__petal-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .epw__petal-label {
+    font-size: clamp(0.46rem, 2.05vw, 0.58rem);
+    line-height: 1.08;
+    font-weight: 800;
+  }
+
+  .epw__center-medallion {
+    width: 27%;
+    border-width: 2.5px;
+    padding: 3%;
+  }
+
+  .epw__hint {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .epw__flower-stage {
+    max-width: 310px;
+  }
+
+  .epw__petal-icon svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  .epw__petal-label {
+    font-size: 0.4rem;
+    line-height: 1.04;
+  }
+}
+
+/* =====================================================
+   Reduced Motion Support
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .epw__halo,
+  .epw__petal-slot,
+  .epw__petal-img,
+  .epw__petal-icon,
+  .epw__center-medallion {
+    opacity: 1 !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .epw__petal-slot {
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+
+  .epw__center-medallion {
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+
+  .epw__details-panel {
+    animation: none !important;
+  }
+}

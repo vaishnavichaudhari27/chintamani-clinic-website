@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import ServiceCard from '../components/ServiceCard';
+import EightPetalsWellness from '../components/EightPetalsWellness';
 import Reveal from '../components/Reveal';
 import wellnessServices from '../assets/wellness-services.jpg';
 import clinicInterior from '../assets/clinic-interior.jpg';
-import { CLINIC_INFO, SERVICES } from '../config/clinicData';
+import { CLINIC_INFO } from '../config/clinicData';
 import './ServicesPage.css';
 
 export default function ServicesPage() {
@@ -28,7 +28,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section bg-blur-section">
+      <section className="section bg-blur-section services-page__petals-section">
         <div
           className="bg-blur-layer bg-blur-layer--soft"
           style={{ backgroundImage: `url(${wellnessServices})` }}
@@ -39,23 +39,17 @@ export default function ServicesPage() {
         <div className="container">
           <Reveal>
             <div className="section-header">
-              <span className="section-eyebrow">Areas of Consultation</span>
+              <span className="section-eyebrow">The Eight Petals of Wellness</span>
               <h2 className="section-title">Eight Areas of Care &amp; Guidance</h2>
               <div className="gold-divider" aria-hidden="true" />
               <p className="section-subtitle">
-                All consultations at Chintamani Clinic emphasize individual attention, clear health
-                education and responsible healthcare awareness.
+                Explore each petal below to view the areas of consultation and holistic wellness
+                guidance offered at Chintamani Clinic.
               </p>
             </div>
           </Reveal>
 
-          <div className="services-page__grid">
-            {SERVICES.map((service, index) => (
-              <Reveal key={service.id} delay={index * 60}>
-                <ServiceCard service={service} index={index} variant="olive" detailed />
-              </Reveal>
-            ))}
-          </div>
+          <EightPetalsWellness />
         </div>
       </section>
 
