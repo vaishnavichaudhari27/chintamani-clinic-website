@@ -23,7 +23,7 @@ export default function Footer() {
           <p className="site-footer__tagline">{CLINIC_INFO.tagline}</p>
           <p className="site-footer__desc">
             Personalized homoeopathic consultation and holistic wellness guidance
-            for individuals and families in Magarpatta, Pune.
+            for individuals and families in Pune.
           </p>
         </div>
 
