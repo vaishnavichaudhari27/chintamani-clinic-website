@@ -170,7 +170,7 @@ export default function HeroSlider() {
                 </li>
                 <li>
                   <Clock size={17} aria-hidden="true" />
-                  <span>Mon–Fri: 9 AM–8 PM &bull; Sat: 10 AM–7 PM</span>
+                  <span>Mon–Fri: 9 AM–8 PM &bull; Sat: 10 AM–10 PM</span>
                 </li>
                 <li>
                   <Phone size={17} aria-hidden="true" />

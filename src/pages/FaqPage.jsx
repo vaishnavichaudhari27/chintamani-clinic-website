@@ -58,9 +58,8 @@ export default function FaqPage() {
                   type="button"
                   role="tab"
                   aria-selected={selectedCategory === category}
-                  className={`faq-filter-btn ${
-                    selectedCategory === category ? 'faq-filter-btn--active' : ''
-                  }`}
+                  className={`faq-filter-btn ${selectedCategory === category ? 'faq-filter-btn--active' : ''
+                    }`}
                   onClick={() => {
                     setSelectedCategory(category);
                     setOpenId(null);
@@ -130,8 +129,8 @@ export default function FaqPage() {
               </div>
               <h3 className="faq-cta-box__title">Need Clinic Directions or Timings?</h3>
               <p className="faq-cta-box__text">
-                For general clinic information, working hours, or directions to Destination
-                Center, Magarpatta, visit the Contact &amp; Timings page.
+                For general clinic information, working hours (10:00 AM – 10:00 PM),
+                or directions to the clinic, visit the Contact &amp; Timings page.
               </p>
               <Link to="/contact" className="btn-outline-olive">
                 <span>Contact &amp; Timings</span>

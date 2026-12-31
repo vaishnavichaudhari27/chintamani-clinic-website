@@ -19,7 +19,7 @@ export const CLINIC_INFO = {
   whatsappHref: 'https://wa.me/919156332466',
   timings: [
     { day: 'Monday – Friday', hours: '9:00 AM – 8:00 PM' },
-    { day: 'Saturday', hours: '10:00 AM – 7:00 PM' },
+    { day: 'Saturday', hours: '10:00 AM – 10:00 PM' },
     { day: 'Sunday', hours: 'Closed' },
   ],
   map: {

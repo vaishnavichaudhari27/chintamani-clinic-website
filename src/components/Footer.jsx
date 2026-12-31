@@ -59,7 +59,7 @@ export default function Footer() {
             </li>
             <li>
               <Clock size={17} className="site-footer__icon" aria-hidden="true" />
-              <span>Mon–Fri: 9 AM–8 PM &bull; Sat: 10 AM–7 PM &bull; Sun: Closed</span>
+              <span>Mon–Fri: 9 AM–8 PM &bull; Sat: 10 AM–10 PM &bull; Sun: Closed</span>
             </li>
           </ul>
         </div>
